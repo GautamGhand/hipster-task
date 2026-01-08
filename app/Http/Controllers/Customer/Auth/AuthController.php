@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\Customer\Auth;
 
-use App\Events\SetCustomerOffline;
-use App\Events\SetCustomerOnline;
+use App\Events\UserOffline;
+use App\Events\UserOnline;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -20,7 +20,7 @@ class AuthController extends Controller
     {
         if (Auth::guard('customer')->attempt($request->only('email', 'password'))) {
             $customer = Auth::guard('customer')->user();
-            broadcast(new SetCustomerOnline($customer))->toOthers();
+            // broadcast(new UserOnline($customer))->toOthers();
             return Redirect::route('customer.dashboard');
         }
 
@@ -30,9 +30,7 @@ class AuthController extends Controller
     public function logout()
     {
         $customer = Auth::guard('customer')->user();
-        if ($customer) {
-            broadcast(new SetCustomerOffline($customer))->toOthers();
-        }
+        // broadcast(new UserOffline($customer))->toOthers();
         Auth::guard('customer')->logout();
         return redirect()->route('customer.login');
     }

@@ -1,7 +1,57 @@
 @extends('admin.layouts.app')
+{{-- <script src="https://js.pusher.com/8.2.0/pusher.min.js"></script>
+<script>
+    const pusher = new Pusher('{{ env('PUSHER_APP_KEY') }}', {
+        cluster: '{{ env('PUSHER_APP_CLUSTER') }}',
+        authEndpoint: '/broadcasting/auth',
+    });
 
-<script src="https://js.pusher.com/8.2.0/pusher.min.js"></script>
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    const channel = pusher.subscribe('presence-presence.status');
+    channel.bind('pusher:subscription_succeeded', function(members) {
+        members.each(function(member) {
+            setOnline(member.id);
+        });
+    });
+
+    channel.bind('presence.online', function(data) {
+        console.log('online');
+        setOnline(data.id);
+    });
+
+    channel.bind('presence.offline', function(data) {
+        console.log('offline');
+        setOffline(data.id);
+    });
+
+    channel.bind('pusher:member_added', function(member) {
+        console.log('gfgg');
+        setOnline(member.id);
+    });
+
+    channel.bind('pusher:member_removed', function(member) {
+        setOffline(member.id);
+    });
+
+    function setOnline(userId) {
+        const el = document.getElementById('user-' + userId);
+        if (el) {
+            el.innerHTML = 'Online';
+            el.classList.remove('bg-secondary');
+            el.classList.add('bg-success');
+        }
+    }
+
+    function setOffline(userId) {
+        const el = document.getElementById('user-' + userId);
+        if (el) {
+            el.innerHTML = 'Offline';
+            el.classList.remove('bg-success');
+            el.classList.add('bg-secondary');
+        }
+    }
+</script> --}}
+
+{{-- <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script>
     const pusher = new Pusher('35e368b4075077d0b15b', {
         cluster: 'ap2'
@@ -26,7 +76,7 @@
             .removeClass('bg-success')
             .addClass('bg-secondary');
     });
-</script>
+</script> --}}
 @section('content')
     <div class="col-md-10">
 
@@ -101,9 +151,9 @@
                         <td>{{ $customer->name }}</td>
                         <td id="user-{{ $customer->id }}">
                             @if ($customer->is_online)
-                                <span class="badge bg-success">Online</span>
+                                <span class="bg-success">Online</span>
                             @else
-                                <span class="badge bg-secondary">
+                                <span class="bg-secondary">
                                     Offline
                                 </span>
                             @endif

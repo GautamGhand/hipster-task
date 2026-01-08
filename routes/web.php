@@ -4,6 +4,9 @@ use App\Http\Controllers\Admin\Auth\AuthController;
 use App\Http\Controllers\Admin\Category\CategoryController;
 use App\Http\Controllers\Admin\Dashboard\DashboardController;
 use App\Http\Controllers\Admin\Product\ProductController;
+use App\Models\Customer;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Customer\Auth\AuthController as CustomerAuthController;
 use App\Http\Controllers\Customer\Dashboard\DashboardController as CustomerDashboardController;
@@ -21,6 +24,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('dashboard', action: [DashboardController::class, 'index'])->name('dashboard');
         Route::resource('products', ProductController::class);
+        Route::post('products-import', [ProductController::class, 'import'])->name('products.import');
         Route::resource('categories', CategoryController::class);
     });
 });
@@ -36,4 +40,5 @@ Route::prefix('customer')->name('customer.')->group(function () {
         Route::get('dashboard', [CustomerDashboardController::class, 'index'])->name('dashboard');
     });
 });
+
 

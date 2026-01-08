@@ -13,23 +13,26 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->validateCsrfTokens(except: [
+            'pusher/presence-webhook', // Add your path here
+        ]);
         $middleware->redirectGuestsTo(function ($request) {
-            if ($request->is('admin/*')) {
-                return response()->redirectTo(route('admin.login'));
+            if ($request->is('admin') || $request->is('admin/*')) {
+                return route('admin.login'); // Return string, not response()
             }
-            return response()->redirectTo(route('customer.login'));
+            return route('customer.login');
         });
-
         $middleware->redirectUsersTo(function ($request) {
             if (Auth::guard('admin')->check()) {
-                return response()->redirectTo(route('admin.dashboard'));
+                return route('admin.dashboard');
             }
-            if (Auth::guard('customer')->check()) {
-                return response()->redirectTo(route('customer.dashboard'));
-            }
-            return null;
-        });
 
+            if (Auth::guard('customer')->check()) {
+                return route('customer.dashboard');
+            }
+
+            return route('/');
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

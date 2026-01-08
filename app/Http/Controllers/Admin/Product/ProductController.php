@@ -5,10 +5,12 @@ namespace App\Http\Controllers\Admin\Product;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Product\ProductStoreRequest;
 use App\Http\Requests\Admin\Product\ProductUpdateRequest;
+use App\Imports\ProductsImport;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ProductController extends Controller
 {
@@ -20,8 +22,7 @@ class ProductController extends Controller
     }
     public function create()
     {
-        $categories = Category::all();
-        return view('admin.products.create', compact('categories'));
+        return view('admin.products.create');
     }
 
     public function store(ProductStoreRequest $request)
@@ -36,7 +37,7 @@ class ProductController extends Controller
             'description' => $request->description,
             'price' => $request->price,
             'image' => $imagePath,
-            'category_id' => $request->category_id,
+            'category' => $request->category,
             'stock' => $request->stock,
         ]);
 
@@ -47,8 +48,9 @@ class ProductController extends Controller
 
     public function edit(Product $product)
     {
-        $categories = Category::all();
-        return view('admin.products.edit', compact('product', 'categories'));
+        return view('admin.products.edit', [
+            'product'=> $product
+        ]);
     }
     public function update(ProductUpdateRequest $request, Product $product)
     {
@@ -60,7 +62,7 @@ class ProductController extends Controller
             'name' => $request->name,
             'description' => $request->description,
             'price' => $request->price,
-            'category_id' => $request->category_id,
+            'category' => $request->category,
             'stock' => $request->stock,
         ]);
 
@@ -84,14 +86,8 @@ class ProductController extends Controller
             'file' => 'required|mimes:csv,xlsx'
         ]);
 
-        Excel::queueImport(
-            new ProductsImport,
-            $request->file('file')
-        );
+        Excel::queueImport(new ProductsImport(),$request->file('file'));
 
-        return back()->with(
-            'success',
-            'Product import started. It will run in background.'
-        );
+        return back()->with('success','Product import started. It will run in background.');
     }
 }

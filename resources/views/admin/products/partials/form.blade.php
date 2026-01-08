@@ -14,15 +14,9 @@
 
 <div class="mb-3">
     <label>Category</label>
-    <select name="category_id" class="form-control" required>
-        <option value="">Select</option>
-        @foreach ($categories as $category)
-            <option value="{{ $category->id }}"
-                @selected(old('category_id', $product->category_id ?? '') == $category->id)>
-                {{ $category->name }}
-            </option>
-        @endforeach
-    </select>
+    <input type="text" name="category"
+           class="form-control"
+           value="{{ old('category', $product->category ?? '') }}" required>
 </div>
 
 <div class="mb-3">
